@@ -18,7 +18,7 @@ Fails **before** upload/API if violated:
 | Tool                  | Formula                                                                                    |
 | --------------------- | ------------------------------------------------------------------------------------------ |
 | `translate_dub`       | `duration / 20`; with `--enable-subtitles` + `--remove-original-subtitle`: `duration / 15` |
-| `translate_subtitles` | `0`; with `--remove-original-subtitle`: `duration / 60`                                    |
+| `translate_subtitles` | `duration / 60`, with or without subtitle removal                                    |
 | `visual_translate`    | `duration / 6`                                                                             |
 | `lipsync`             | `round2(5 + duration / 12)`                                                                  |
 

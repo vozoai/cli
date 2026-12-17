@@ -640,14 +640,7 @@ declare function resolveEffectiveDurationMaxSeconds(options: {
     effectiveMaxSeconds: number;
     hardMinSeconds: number;
 };
-/**
- * Web's caption create flow caps members by their *remaining* caption duration
- * (`translateCaptionDuration`) and only uses `captionDurationQuota` — the plan's
- * total allowance — to render the limit in the error text. Non-members get no
- * pre-check here; the backend rejects them with code 1501 instead. The check is
- * skipped when the field is absent, matching the web uploader's
- * `maxDuration != undefined` guard.
- */
+/** @deprecated Legacy quota check. New subtitle projects use the points balance. */
 declare function assertCaptionDurationQuotaAllowed(options: {
     captionDurationQuota: number | null;
     isMember: boolean;
@@ -679,8 +672,7 @@ interface CreateGuardEntitlements {
  * Pre-creation entitlement and media guard. Mirrors the web creation checks so
  * the CLI fails fast (before any create API call) instead of relying solely on
  * backend error codes. Checks run in the same order the web app applies them:
- * membership expiry -> free project count -> duration caps -> caption duration
- * quota -> file size -> video resolution -> points.
+ * membership expiry -> free project count -> duration caps -> file size -> video resolution -> points.
  *
  * Returns the entitlement snapshot it fetched so callers (e.g. first-time clip
  * resolution) can reuse it instead of re-requesting points/features.

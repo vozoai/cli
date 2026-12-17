@@ -31,7 +31,7 @@ var import_node_stream = require("stream");
 var import_promises2 = require("stream/promises");
 
 // src/core/config.ts
-var CLI_VERSION = "1.0.5";
+var CLI_VERSION = "1.0.6";
 function formatCliVersionForApiHeader(version) {
   const withoutPrefix = version.trim().replace(/^v/i, "");
   const coreMatch = withoutPrefix.match(/^(\d+\.\d+\.\d+)/);
@@ -2272,7 +2272,7 @@ function estimateConsumedPoints(options) {
     case "translate_dub":
       return options.enableSubtitles && options.removeOriginalSubtitle ? round2(duration / 15) : round2(duration / 20);
     case "translate_subtitles":
-      return options.removeOriginalSubtitle ? round2(duration / 60) : 0;
+      return round2(duration / 60);
     case "visual_translate":
       return round2(duration / 6);
     case "lipsync":
@@ -4815,7 +4815,6 @@ var KIND_LABEL = {
   visual_translate: "visual translate",
   translate_dub: "translate dub"
 };
-var CAPTION_DURATION_QUOTA_FALLBACK = 599940;
 function formatGb(bytes) {
   return `${round2(bytes / (1024 * 1024 * 1024))} GB`;
 }
@@ -4930,28 +4929,6 @@ async function filterBatchFilePathsForCreate(options) {
     );
   }
   return { filePaths: allowedFilePaths, skippedFiles };
-}
-function assertCaptionDurationQuotaAllowed(options) {
-  const remaining = options.translateCaptionDuration;
-  if (!options.isMember || remaining == null || !Number.isFinite(remaining)) {
-    return;
-  }
-  if (options.totalDurationSeconds <= remaining) {
-    return;
-  }
-  const durationLimit = Math.floor(
-    (options.captionDurationQuota ?? CAPTION_DURATION_QUOTA_FALLBACK) / 60
-  );
-  throw new Error(
-    buildEntitlementError(
-      `Subtitle translation duration limit reached: this creation needs ${formatMinutes(
-        options.totalDurationSeconds
-      )} but only ${formatMinutes(
-        remaining
-      )} of your ${durationLimit} min subtitle-translation quota remains.`,
-      "plan"
-    )
-  );
 }
 async function resolveItem(item) {
   if (!item.filePath) {
@@ -5103,17 +5080,6 @@ async function assertCreateAllowed(options) {
         )
       );
     }
-  }
-  if (options.kind === "translate_subtitles") {
-    assertCaptionDurationQuotaAllowed({
-      captionDurationQuota: features.captionDurationQuota,
-      isMember: flags.isMember,
-      totalDurationSeconds: resolved.reduce(
-        (sum, item) => sum + (item.durationSeconds ?? 0),
-        0
-      ),
-      translateCaptionDuration: features.translateCaptionDuration
-    });
   }
   const sizeCap = FILE_SIZE_LIMIT_BYTES[options.kind];
   for (const item of resolved) {

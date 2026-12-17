@@ -197,7 +197,7 @@ import {
   waitForAuthenticatedSession,
   warnCliUpgradeIfSuggested,
   writeStoredSession
-} from "./chunk-E2WHRHYD.mjs";
+} from "./chunk-7QDGDB4F.mjs";
 export {
   BATCH_CREATE_MAX_FILES,
   BLOCK_PROCESSING_STATUSES,

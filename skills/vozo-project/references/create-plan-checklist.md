@@ -14,7 +14,7 @@ Use this file **every time** you present a create plan to the user. The plan is 
 - Show human-readable language labels **and** the language/locale codes (`English (en)`, `Chinese (Hong Kong) (zh-HK)`, …).
 - Resolve dashboard folder to `folderName (folderId: …)` when known.
 - Prefer product names in the plan: **Translate & Dub**, **Translate Subtitles**, **Visual Translate**, **Lip Sync**.
-- **Always show estimated points** in the shared “Estimated points” row (see below). Do not leave it as `none` unless the estimate is literally `0` (e.g. free Translate Subtitles without remove-original). Label the number as an **estimate**. Formulas: `references/limits.md`. Round to **2 decimal places**. Also show available balance from `auth points` when signed in.
+- **Always show estimated points** in the shared “Estimated points” row (see below). Do not leave it as `none` unless the estimate is literally `0`. Label the number as an **estimate**. Formulas: `references/limits.md`. Round to **2 decimal places**. Also show available balance from `auth points` when signed in.
 
 ---
 
@@ -128,7 +128,7 @@ Wait for explicit user confirmation before running `create`.
 | Tool | Per-project estimate (`duration` = seconds) |
 | --- | --- |
 | Translate & Dub | `duration / 20`; with burn-in **and** remove-original: `duration / 15` |
-| Translate Subtitles | `0`; with remove-original: `duration / 60` |
+| Translate Subtitles | `duration / 60`, with or without subtitle removal |
 | Visual Translate | `duration / 6` |
 | Lip Sync | `round2(5 + duration / 12)` |
 
